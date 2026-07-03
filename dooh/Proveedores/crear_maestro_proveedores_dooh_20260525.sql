@@ -1,5 +1,5 @@
 create OR REPLACE table 
-`mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_MAESTRO_MUPIS_DIGITAL_TOTAL_20260626` AS
+`mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_MAESTRO_MUPIS_DIGITAL_TOTAL_20260703` AS
 
 with
 
@@ -118,6 +118,23 @@ from
 (select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_IWALL_20260625`)
 
 
+------------------------------------
+UNION ALL
+-------------------------------------
+SELECT 'BIDISCOUNT' AS PROVEEDOR,fecha_proveedor,
+screen_id as frame_id,
+'SI' AS ES_DIGITAL  ,
+TIPO AS TIPO_UBICACION ,
+LATITUD ,
+LONGITUD ,
+LOCALIZACION AS DIRECCION ,
+LOCALIDAD	,
+LPAD(CODIGO_POSTAL, 5, '0')  AS CODIGO_POSTAL, 
+'SI' as DISPONIBLE_PROGRAMATICA  ,
+ RESOLUCION
+from 
+(select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_BIDISCOUNT_20260626`)
+
 )
 
 select 
@@ -131,7 +148,3 @@ LONGITUD_DIRECCION,
 DIRECCION,
 CIUDAD,
 CODIGO_POSTAL,
-DISPONIBLE_PDOOH,
-RESOLUCION,
-CONCAT(CAST(latitud_direccion AS STRING), ", ", CAST(longitud_direccion AS STRING)) as COORDENADAS_LOOKER_MUPI 
-from DATOS_MUPIS_TOTAL_INI 
