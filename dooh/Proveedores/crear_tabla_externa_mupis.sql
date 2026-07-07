@@ -313,7 +313,8 @@ OPTIONS (
 
 ------------------------------------------------------------------------------------
 
-CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDCAUX_ADICINAL_FANTA_WANRA_20260707`
+
+CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDCAUX_ADICIONAL_FANTA_WANTA_20260707`
 (
 Frame_ID STRING,
 latitude FLOAT64,
@@ -334,4 +335,4 @@ OPTIONS (
   format = 'GOOGLE_SHEETS',
   uris = ['https://docs.google.com/spreadsheets/d/1uSNjSqnu6aZUPNt8n2IajjPemsR9C-bscgwVDFw5G00/edit?usp=drive_link'],
   skip_leading_rows = 1
-);
+)
