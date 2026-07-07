@@ -311,7 +311,7 @@ APPROX_QUANTILES(prob, 100)[OFFSET(10)] AS p10,
     APPROX_QUANTILES(prob, 100)[OFFSET(25)] AS p25,
     APPROX_QUANTILES(prob, 100)[OFFSET(40)] AS p25,
     APPROX_QUANTILES(prob, 100)[OFFSET(50)] AS mediana,
-    APPROX_QUANTILES(prob, 100)[OFFSET(75)] AS p85,
+    APPROX_QUANTILES(prob, 100)[OFFSET(75)] AS p75,
     APPROX_QUANTILES(prob, 100)[OFFSET(90)] AS p90,
     APPROX_QUANTILES(prob, 100)[OFFSET(95)] AS p95
 from (
@@ -319,3 +319,23 @@ select proveedor,frame_id,direccion,sum(probabilidad_mupi_tile_sector) as prob F
 
 group by all
 ) group by all
+
+-------------------------------------------------
+-- Distribucion  nuemro de playes pro proveedor
+-------------------------------------------------
+SELECT --fecha,hora
+proveedor,count(distinct frame_id) as mupis ,sum(plays) as plays ,sum(imprrsions) as impresiones,
+
+avg(plays),avg(imprrsions),
+
+APPROX_QUANTILES(plays, 100)[OFFSET(10)] AS p10,
+APPROX_QUANTILES(plays, 100)[OFFSET(25)] AS p25,
+APPROX_QUANTILES(plays, 100)[OFFSET(40)] AS p40,
+APPROX_QUANTILES(plays, 100)[OFFSET(50)] AS mediana,
+APPROX_QUANTILES(plays, 100)[OFFSET(75)] AS p75,
+APPROX_QUANTILES(plays, 100)[OFFSET(90)] AS p90,
+APPROX_QUANTILES(plays, 100)[OFFSET(95)] AS p95
+FROM `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_REPORTE_CIERRE_CAMPAIGNS` 
+WHERE CAMPAIGN='FANTA_WANTA'
+group by all
+order by 1 ,2

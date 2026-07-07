@@ -27,6 +27,8 @@ SET FECHA_MASTER_TOPOLOGY_STR = (select max(_table_suffix) from `mm-cdr-prod.00_
 
 SET FLAG_METRO=FALSE;
 
+CREATE TEMP TABLE TMP_reporte_fanta_dooh as
+
 WITH
 
 MUPIS AS 
@@ -378,7 +380,9 @@ DATOS_TPT AS (select
 
  count(distinct a.HORA) as HORAS_DISTINTAS,
  --SUM(probabilidad_mupi_tile_sector*PROBABILIDAD_HORA*(TIEMPO_TOTAL/3600) ) AS PROBABILIDAD_IMPACTO
- sum(probabilidad_mupi_tile_sector * (1-exp((TIEMPO_TOTAL/DURACION_BLOQUE) * LN(PROBABILIDAD_NO_VISION_ANUNCIO))) ) AS PROBABILIDAD_IMPACTO
+ sum(probabilidad_mupi_tile_sector * (1-exp((TIEMPO_TOTAL/DURACION_BLOQUE) * LN(PROBABILIDAD_NO_VISION_ANUNCIO))) ) AS PROBABILIDAD_IMPACTO,
+ sum(probabilidad_mupi_tile_sector * (1-POWER (PROBABILIDAD_NO_VISION_ANUNCIO,TIEMPO_TOTAL/DURACION_BLOQUE))) AS PROBABILIDAD_IMPACTO_POWER,
+ sum(probabilidad_mupi_tile_sector) as prob_are_mupi
 
  
  from DATOS_TPT A inner  join datos_mupis_tiles_sectores_circuito B
@@ -389,4 +393,3 @@ DATOS_TPT AS (select
 
 
  GROUP BY ALL;
-

@@ -310,3 +310,28 @@ OPTIONS (
   uris = ['https://docs.google.com/spreadsheets/d/1tL575Wy4NcS28d8mq07tikjLxE34aIJOlUwNivQRq3c/edit?usp=drive_link'],
   skip_leading_rows = 1
 );
+
+------------------------------------------------------------------------------------
+
+CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDCAUX_ADICINAL_FANTA_WANRA_20260707`
+(
+Frame_ID STRING,
+latitude FLOAT64,
+Longitude FLOAT64,
+Width int64,
+Height int64,
+Motion_type STRING,
+Slot_duration STRING,
+Timezone STRING,
+Visual_unit_code STRING,
+Street STRING,
+Town STRING,
+PostCode STRING,
+Route_frame_code STRING
+)
+
+OPTIONS (
+  format = 'GOOGLE_SHEETS',
+  uris = ['https://docs.google.com/spreadsheets/d/1uSNjSqnu6aZUPNt8n2IajjPemsR9C-bscgwVDFw5G00/edit?usp=drive_link'],
+  skip_leading_rows = 1
+);
