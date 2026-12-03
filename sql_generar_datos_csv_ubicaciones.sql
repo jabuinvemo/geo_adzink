@@ -1,0 +1,29 @@
+select grupo_ubicacion,
+concat(GRUPO_UBICACION,'_',ROW_NUMBER() OVER(PARTITION BY GRUPO_UBICACION order by longitud_direccion desc ,latitud_direccion)) as id_ubicacion,
+DIRECCION,LONGITUD_DIRECCION,LATITUD_DIRECCION
+  from (
+Select
+REGEXP_EXTRACT(id_ubicacion, r'^(.*?)_\d+') AS GRUPO_UBICACION, 
+DIRECCION,LONGITUD_DIRECCION,LATITUD_DIRECCION
+-- *,
+-- ST_GEOGPOINT(longitud_direccion,latitud_direccion) AS coordenadas_ubicacion
+ from 
+
+`mm-new-business-reporting.ADVERTISING.COORDENADAS_EMPLAZAMIENTOS_INTERES`
+
+
+WHERE REGEXP_EXTRACT(id_ubicacion, r'^(.*?)_\d+') IN ('TIENDAS_LIDL','TIENDAS_ALDI','CENTROS_EL_CORTE_INGLES')
+--CAST(REGEXP_REPLACE(ID_UBICACION,CONCAT(GRUPO_UBICACION,'_'),'') AS INT64)
+
+UNION ALL
+
+Select
+'HIPERCOR',DIRECCION,LONGITUD_DIRECCION,LATITUD_DIRECCION,--REGEXP_EXTRACT(id_ubicacion, r'^(.*?)_\d+') AS GRUPO_UBICACION, * 
+ from 
+
+`mm-new-business-reporting.ADVERTISING.COORDENADAS_EMPLAZAMIENTOS_INTERES`
+WHERE upper(direccion) LIKE 'HIPERCOR%'
+
+GROUP BY ALL)
+
+ORDER BY GRUPO_UBICACION

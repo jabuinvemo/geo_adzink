@@ -1,5 +1,5 @@
 create OR REPLACE table 
-`mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_MAESTRO_MUPIS_DIGITAL_TOTAL_20260707` AS
+`mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_MAESTRO_MUPIS_DIGITAL_TOTAL_20261022` AS
 
 with
 
@@ -34,6 +34,24 @@ LPAD(PostCode, 5, '0') AS CODIGO_POSTAL,
 CONCAT(SAFE_CAST(WIDTH AS STRING), 'x', (SAFE_CAST(height AS STRING))) as RESOLUCION
 
 FROM (select PARSE_DATE('%Y%m%d','20260707') as fecha_proveedor, * from `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDCAUX_ADICIONAL_FANTA_WANTA_20260707`)
+-------------------------
+UNION ALL
+--------------------------
+SELECT 'JCDCAUX' AS PROVEEDOR, FECHA_PROVEEDOR,FRAME_ID AS FRAME_ID,
+'YES' AS ES_DIGITAL,
+entorno AS TIPO_UBICACION,
+Lat AS LATITUD_DIRECCION,
+Long AS LONGITUD_DIRECCION,
+Address AS DIRECCION,
+upper(City) AS CIUDAD,
+LPAD(PostCode, 5, '0') AS CODIGO_POSTAL,
+'SI' AS Disponible_PDOOH,
+--CONCAT(SAFE_CAST(WIDTH AS STRING), 'x', (SAFE_CAST(height AS STRING))) 
+Frame_size as RESOLUCION
+
+FROM (select PARSE_DATE('%Y%m%d','20261022') as fecha_proveedor, * from `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDECAUX_ADICIONAL_REPSOL_LOVE90S_BARCELONA_20261022`)
+-------------------------
+
 -------------------------
 UNION ALL
 --------------------------
@@ -81,7 +99,7 @@ LPAD(cp, 5, '0')  AS CODIGO_POSTAL,
 'SI' AS Disponible_PDOOH,
 CONCAT(SAFE_CAST(WIDTH AS STRING), 'x', (SAFE_CAST(HEIGHT AS STRING))) as resolucion
 from 
-(select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_EXTERIOR_PLUS_20260519`)
+(select PARSE_DATE('%Y%m%d','20261001') as fecha_proveedor, * from `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_EXTERIOR_PLUS_20261001`)
 --------------------------
 UNION ALL
 ---------------------------
@@ -114,7 +132,7 @@ LPAD(CODIGO_POSTAL, 5, '0')  AS CODIGO_POSTAL,
 DISPONIBLE_PROGRAMATICA  ,
 RESOLUCION
 from 
-(select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_TUMEDIO_20260622`)
+(select PARSE_DATE('%Y%m%d','20260622') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_TUMEDIO_20260622`)
 
 
 ------------------------------------
@@ -132,7 +150,7 @@ LPAD(CODIGO_POSTAL, 5, '0')  AS CODIGO_POSTAL,
 DISPONIBLE_PROGRAMATICA  ,
 'SIN DEFINIR' AS RESOLUCION
 from 
-(select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_IWALL_20260625`)
+(select PARSE_DATE('%Y%m%d','20260625') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_IWALL_20260625`)
 
 
 ------------------------------------
@@ -150,7 +168,7 @@ LPAD(CODIGO_POSTAL, 5, '0')  AS CODIGO_POSTAL,
 'SI' as DISPONIBLE_PROGRAMATICA  ,
  RESOLUCION
 from 
-(select PARSE_DATE('%Y%m%d','20260519') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_BIDISCOUNT_20260626`)
+(select PARSE_DATE('%Y%m%d','20260626') as fecha_proveedor, * from  `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_BIDISCOUNT_20260626`)
 
 )
 

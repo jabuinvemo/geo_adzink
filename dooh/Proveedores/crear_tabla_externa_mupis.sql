@@ -191,6 +191,34 @@ OPTIONS (
   skip_leading_rows = 1
 );
 
+-------------------------------------------------------------------------------------------------------------------------
+
+CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_EXTERIOR_PLUS_20260902`
+(
+Screen_ID_BS	STRING,
+venue_type	STRING,
+site_name	STRING,
+site_ID	STRING,
+screen_name	STRING,
+Num_Pantallas	int64,
+width	int64,
+height	int64,
+Resolution	STRING,
+Municipio	STRING,
+Provincia	STRING,
+Comunidad_autonoma STRING,	
+latitude	Float64,
+longitude	float64,
+CP string
+)
+
+OPTIONS (
+  format = 'GOOGLE_SHEETS',
+  uris = ['https://docs.google.com/spreadsheets/d/1BGdLB9U95KENt8vdHumBwJrRRMZuySOnR7V2s7f6ygU/edit?usp=drive_link'],
+  
+  skip_leading_rows = 1
+);
+
 -------------------------------------------------------------------------------------------------------
 CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_CLECEOOH_20260519`
 
@@ -336,3 +364,50 @@ OPTIONS (
   uris = ['https://docs.google.com/spreadsheets/d/1uSNjSqnu6aZUPNt8n2IajjPemsR9C-bscgwVDFw5G00/edit?usp=drive_link'],
   skip_leading_rows = 1
 )
+-------------------------------------------------------------------------------
+
+CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_JCDECAUX_ADICIONAL_REPSOL_LOVE90S_BARCELONA_20261022`
+(
+  Frame_ID STRING,
+  TAB_ID INT64,
+  Entorno STRING,
+  Address STRING,
+  Postcode STRING,
+  Lat FLOAT64,
+  Long FLOAT64,
+  City STRING,
+  Frame_Size STRING
+)
+OPTIONS (
+  format = 'GOOGLE_SHEETS',
+  uris = ['https://docs.google.com/spreadsheets/d/1JWmLgfAmM5U5SCK_cuBpzdzJp_JO31DXBBGIFG3oqJo/edit?usp=drive_link'],
+  skip_leading_rows = 1
+);
+
+----------------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE EXTERNAL TABLE `mo-advertising-sta.ADVERTISING_ANALISIS_ADHOC.DOOH_EXTERIOR_PLUS_20261001`
+(
+Screen_ID_BS	STRING,
+venue_type	STRING,
+site_name	STRING,
+site_ID	STRING,
+screen_name	STRING,
+Num_Pantallas	int64,
+width	int64,
+height	int64,
+Resolution	STRING,
+Municipio	STRING,
+Provincia	STRING,
+Comunidad_autonoma STRING,	
+latitude	Float64,
+longitude	float64,
+CP string
+)
+
+OPTIONS (
+  format = 'GOOGLE_SHEETS',
+  uris = ['https://docs.google.com/spreadsheets/d/1JLZXn7UA7WlhZxLX_I-5hBMymsEG-uyab5vrdfexcdw/edit?usp=drive_link'],
+  
+  skip_leading_rows = 1
+);
+
